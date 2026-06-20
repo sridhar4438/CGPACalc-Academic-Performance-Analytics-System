@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student CGPA Calculator | Academic Performance Tracker</title>
+  <meta name="description" content="Calculate your SGPA and CGPA instantly. Track your academic performance with our modern, student-friendly grade point average calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="url(#logoGrad)"/>
+              <path d="M20 10L30 15V25L20 30L10 25V15L20 10Z" fill="white" opacity="0.9"/>
+              <path d="M20 14L26 17V23L20 26L14 23V17L20 14Z" fill="url(#logoGrad2)"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#8b5cf6"/>
+                </linearGradient>
+                <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c4b5fd"/>
+                  <stop offset="100%" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">CGPA<span class="logo-accent">Calc</span></span>
+            <span class="logo-sub">Student Academic Tracker</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-dark-toggle" class="icon-btn" title="Toggle dark/light mode" aria-label="Toggle dark mode">
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero section -->
+      <section class="hero-section">
+        <h1 class="hero-title">
+          Track Your <span class="gradient-text">Academic</span> Journey
+        </h1>
+        <p class="hero-subtitle">Calculate SGPA &amp; CGPA across multiple semesters with instant results</p>
+        <!-- Stats bar -->
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-pill">
+            <span class="stat-label">Semesters</span>
+            <span class="stat-value" id="stat-semesters">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Total Subjects</span>
+            <span class="stat-value" id="stat-subjects">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Total Credits</span>
+            <span class="stat-value" id="stat-credits">0</span>
+          </div>
+          <div class="stat-pill highlight">
+            <span class="stat-label">Current CGPA</span>
+            <span class="stat-value" id="stat-cgpa">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Profile -->
+      <section class="profile-card" id="profile-card">
+        <div class="profile-toggle-header" id="profile-toggle-btn" role="button" tabindex="0" aria-expanded="true" aria-controls="profile-body">
+          <div class="section-title-group">
+            <div class="section-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            Student Profile
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+        </div>
+        <div class="profile-body" id="profile-body">
+          <div class="profile-grid">
+            <div class="profile-field">
+              <label for="profile-name">Full Name</label>
+              <input id="profile-name" class="profile-input" type="text" placeholder="e.g. Arun Kumar" maxlength="80" autocomplete="name" />
+            </div>
+            <div class="profile-field">
+              <label for="profile-roll">Roll Number</label>
+              <input id="profile-roll" class="profile-input" type="text" placeholder="e.g. 21CS001" maxlength="30" />
+            </div>
+            <div class="profile-field">
+              <label for="profile-branch">Branch / Department</label>
+              <input id="profile-branch" class="profile-input" type="text" placeholder="e.g. Computer Science Engineering" maxlength="80" />
+            </div>
+            <div class="profile-field">
+              <label for="profile-year">Graduation Year</label>
+              <input id="profile-year" class="profile-input" type="number" placeholder="e.g. 2025" min="2000" max="2040" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grade reference card -->
+      <section class="grade-ref-section" id="grade-reference">
+        <div class="grade-ref-header" id="grade-ref-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="grade-ref-body">
+          <div class="grade-ref-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+            Grade Point Reference Table
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="grade-ref-body" id="grade-ref-body">
+          <div class="grade-table-wrap">
+            <table class="grade-table" aria-label="Grade points reference">
+              <thead>
+                <tr>
+                  <th>Grade</th>
+                  <th>Points</th>
+                  <th>Range (%)</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="grade-row grade-O"><td><span class="grade-badge grade-O">O</span></td><td>10</td><td>≥ 91</td><td>Outstanding</td></tr>
+                <tr class="grade-row grade-Aplus"><td><span class="grade-badge grade-Aplus">A+</span></td><td>9</td><td>81–90</td><td>Excellent</td></tr>
+                <tr class="grade-row grade-A"><td><span class="grade-badge grade-A">A</span></td><td>8</td><td>71–80</td><td>Very Good</td></tr>
+                <tr class="grade-row grade-Bplus"><td><span class="grade-badge grade-Bplus">B+</span></td><td>7</td><td>61–70</td><td>Good</td></tr>
+                <tr class="grade-row grade-B"><td><span class="grade-badge grade-B">B</span></td><td>6</td><td>51–60</td><td>Above Average</td></tr>
+                <tr class="grade-row grade-P"><td><span class="grade-badge grade-P">P</span></td><td>5</td><td>41–50</td><td>Pass</td></tr>
+                <tr class="grade-row grade-F"><td><span class="grade-badge grade-F">F</span></td><td>0</td><td>&lt; 40</td><td>Fail</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Semesters container -->
+      <div class="semesters-container" id="semesters-container"></div>
+
+      <!-- GPA Trend Chart -->
+      <section class="chart-card" id="chart-card">
+        <div class="chart-card-header">
+          <div class="section-title-group">
+            <div class="section-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            GPA Trend Chart
+          </div>
+          <span class="chart-hint">SGPA per semester &amp; running CGPA</span>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <canvas id="gpa-chart" aria-label="GPA trend chart" role="img"></canvas>
+        </div>
+        <div class="chart-empty" id="chart-empty">
+          <span>📊 Add at least 2 semesters with valid grades to see the trend</span>
+        </div>
+      </section>
+
+      <!-- Add semester button -->
+      <button class="add-semester-btn" id="btn-add-semester" aria-label="Add new semester">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Semester
+      </button>
+
+      <!-- CGPA Result Panel -->
+      <section class="result-panel" id="result-panel" aria-live="polite" aria-label="CGPA Result">
+        <div class="result-header">
+          <div class="result-title-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <h2>Overall Academic Performance</h2>
+          </div>
+        </div>
+
+        <div class="result-cards">
+          <div class="result-card cgpa-card">
+            <div class="result-card-label">Cumulative GPA (CGPA)</div>
+            <div class="result-card-value" id="result-cgpa">—</div>
+            <div class="result-card-sub" id="result-cgpa-sub">Add at least one semester</div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-label">Total Credits Earned</div>
+            <div class="result-card-value" id="result-credits">0</div>
+            <div class="result-card-sub">Credit hours completed</div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-label">Total Grade Points</div>
+            <div class="result-card-value" id="result-grade-points">0</div>
+            <div class="result-card-sub">Cumulative grade points</div>
+          </div>
+        </div>
+
+        <!-- Performance meter -->
+        <div class="performance-meter" id="performance-meter">
+          <div class="meter-header">
+            <span class="meter-label">Performance Meter</span>
+            <span class="meter-remark" id="meter-remark">—</span>
+          </div>
+          <div class="meter-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10" aria-label="CGPA performance meter">
+            <div class="meter-fill" id="meter-fill"></div>
+            <div class="meter-thumb" id="meter-thumb"></div>
+          </div>
+          <div class="meter-scale">
+            <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span>
+          </div>
+        </div>
+
+        <!-- Remark badge -->
+        <div class="remark-section" id="remark-section">
+          <div class="remark-badge" id="remark-badge">
+            <span class="remark-icon" id="remark-icon">🎓</span>
+            <span class="remark-text" id="remark-text">Complete your semesters to see your performance remark</span>
+          </div>
+        </div>
+
+        <!-- Class Prediction -->
+        <div class="class-prediction" id="class-prediction">
+          <div class="class-pred-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Class Prediction
+          </div>
+          <div class="prediction-grid" id="prediction-grid">
+            <div class="pred-item" id="pred-pass">
+              <span class="pred-icon">✅</span>
+              <div class="pred-info"><span class="pred-label">Pass Class</span><span class="pred-req">CGPA &ge; 5.0</span></div>
+              <span class="pred-status" id="pred-pass-status">—</span>
+            </div>
+            <div class="pred-item" id="pred-second">
+              <span class="pred-icon">🎓</span>
+              <div class="pred-info"><span class="pred-label">Second Class</span><span class="pred-req">CGPA &ge; 6.0</span></div>
+              <span class="pred-status" id="pred-second-status">—</span>
+            </div>
+            <div class="pred-item" id="pred-first">
+              <span class="pred-icon">⭐</span>
+              <div class="pred-info"><span class="pred-label">First Class</span><span class="pred-req">CGPA &ge; 7.5</span></div>
+              <span class="pred-status" id="pred-first-status">—</span>
+            </div>
+            <div class="pred-item" id="pred-distinction">
+              <span class="pred-icon">🏅</span>
+              <div class="pred-info"><span class="pred-label">Distinction</span><span class="pred-req">CGPA &ge; 8.5</span></div>
+              <span class="pred-status" id="pred-distinction-status">—</span>
+            </div>
+            <div class="pred-item" id="pred-honors">
+              <span class="pred-icon">🏆</span>
+              <div class="pred-info"><span class="pred-label">Eligible for Honors</span><span class="pred-req">CGPA &ge; 9.0</span></div>
+              <span class="pred-status" id="pred-honors-status">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PDF Export -->
+        <button class="export-pdf-btn" id="btn-export-pdf" aria-label="Export PDF report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          Export PDF Report
+        </button>
+
+        <!-- Reset button -->
+        <button class="reset-btn" id="btn-reset" aria-label="Reset all data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+          Reset Everything
+        </button>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for students, by students &mdash; Track your academic excellence ✨</p>
+    </footer>
+  </div>
+
+  <!-- Semester template (hidden) -->
+  <template id="semester-template">
+    <div class="semester-card" data-semester-id="">
+      <div class="semester-header">
+        <div class="semester-title-group">
+          <div class="semester-num-badge"></div>
+          <input class="semester-name-input" type="text" placeholder="Semester Name (e.g. Semester 1)" aria-label="Semester name" maxlength="40" />
+        </div>
+        <div class="semester-header-actions">
+          <div class="sgpa-display">
+            <span class="sgpa-label">SGPA</span>
+            <span class="sgpa-value">—</span>
+          </div>
+          <button class="semester-collapse-btn icon-btn" aria-label="Collapse semester" title="Collapse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <button class="semester-delete-btn icon-btn danger" aria-label="Delete semester" title="Delete semester">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6m4-6v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="semester-body">
+        <div class="subjects-table-wrap">
+          <table class="subjects-table" aria-label="Subjects table">
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th class="col-subject">Subject Name</th>
+                <th class="col-credits">Credits</th>
+                <th class="col-grade">Grade</th>
+                <th class="col-points">Points</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody class="subjects-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="semester-actions">
+          <button class="add-subject-btn" aria-label="Add subject">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Subject
+          </button>
+          <div class="semester-summary">
+            <span class="sem-summary-item">Credits: <strong class="sem-credits-val">0</strong></span>
+            <span class="sem-summary-sep">|</span>
+            <span class="sem-summary-item">Grade Points: <strong class="sem-gp-val">0</strong></span>
+            <span class="sem-summary-sep">|</span>
+            <span class="sem-summary-item">SGPA: <strong class="sem-sgpa-val">—</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Subject row template (hidden) -->
+  <template id="subject-row-template">
+    <tr class="subject-row" data-subject-id="">
+      <td class="col-num"><span class="row-num"></span></td>
+      <td class="col-subject">
+        <input class="subject-name-input" type="text" placeholder="e.g. Mathematics" aria-label="Subject name" maxlength="60" />
+      </td>
+      <td class="col-credits">
+        <input class="credits-input" type="number" min="0" max="6" step="1" placeholder="0-6" aria-label="Credits" />
+        <span class="input-error credits-error"></span>
+      </td>
+      <td class="col-grade">
+        <select class="grade-select" aria-label="Grade">
+          <option value="">— Grade —</option>
+          <option value="O">O (10)</option>
+          <option value="A+">A+ (9)</option>
+          <option value="A">A (8)</option>
+          <option value="B+">B+ (7)</option>
+          <option value="B">B (6)</option>
+          <option value="P">P (5)</option>
+          <option value="F">F (0)</option>
+        </select>
+        <span class="input-error grade-error"></span>
+      </td>
+      <td class="col-points">
+        <span class="points-display">—</span>
+      </td>
+      <td class="col-action">
+        <button class="delete-row-btn icon-btn danger" aria-label="Delete subject" title="Remove subject">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
